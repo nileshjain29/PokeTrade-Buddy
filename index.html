@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#FF6B35" />
+    <title>PokéTrade Buddy</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="images/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ═══════ SPLASH / LOADING ═══════ -->
+    <div id="splash" class="splash">
+      <div class="splash-content">
+        <div class="pokeball-spinner"></div>
+        <h1>PokéTrade Buddy</h1>
+        <p>Loading your Pokédex...</p>
+      </div>
+    </div>
+
+    <!-- ═══════ MAIN APP ═══════ -->
+    <div id="app" class="app hidden">
+      <!-- ── TOP BAR ── -->
+      <header class="top-bar">
+        <h1 class="app-title" id="pageTitle">
+          <span class="title-icon">⚡</span> PokéTrade Buddy
+        </h1>
+      </header>
+
+      <!-- ═══════ PAGES ═══════ -->
+      <main class="pages">
+        <!-- ── HOME ── -->
+        <section id="page-home" class="page active">
+          <div class="home-hero">
+            <h2>What do you want to do? 🎮</h2>
+          </div>
+          <div class="home-grid">
+            <button
+              class="home-card card-search"
+              onclick="App.navigate('search')"
+            >
+              <div class="home-card-icon">🔍</div>
+              <div class="home-card-label">Find a Card</div>
+              <div class="home-card-desc">Look up any Pokémon card</div>
+            </button>
+            <button
+              class="home-card card-compare"
+              onclick="App.navigate('compare')"
+            >
+              <div class="home-card-icon">⚖️</div>
+              <div class="home-card-label">Compare Cards</div>
+              <div class="home-card-desc">See which card is better</div>
+            </button>
+            <button
+              class="home-card card-trade"
+              onclick="App.navigate('trade')"
+            >
+              <div class="home-card-icon">🔄</div>
+              <div class="home-card-label">Trade Check</div>
+              <div class="home-card-desc">Is this trade fair?</div>
+            </button>
+            <button
+              class="home-card card-recommend"
+              onclick="App.navigate('recommend')"
+            >
+              <div class="home-card-icon">💡</div>
+              <div class="home-card-label">Trade Tips</div>
+              <div class="home-card-desc">Get smart trade advice</div>
+            </button>
+          </div>
+        </section>
+
+        <!-- ── SEARCH ── -->
+        <section id="page-search" class="page">
+          <div class="page-header">
+            <button class="back-btn" onclick="App.navigate('home')">
+              ← Back
+            </button>
+            <h2>🔍 Find a Card</h2>
+          </div>
+          <div class="search-area">
+            <div class="search-box">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Type a Pokémon name..."
+                autocomplete="off"
+                autocorrect="off"
+                spellcheck="false"
+              />
+              <button
+                class="search-btn"
+                id="searchBtn"
+                onclick="CardSearch.search()"
+              >
+                Search!
+              </button>
+            </div>
+            <div class="search-filters">
+              <select id="searchRarity">
+                <option value="">All Rarities</option>
+                <option value="Common">Common</option>
+                <option value="Uncommon">Uncommon</option>
+                <option value="Rare">Rare</option>
+                <option value="Rare Holo">Rare Holo ✨</option>
+                <option value="Rare Ultra">Ultra Rare 🌟</option>
+                <option value="Rare Secret">Secret Rare 💎</option>
+              </select>
+            </div>
+          </div>
+          <div id="searchResults" class="search-results">
+            <div class="search-empty">
+              <div class="empty-icon">🎴</div>
+              <p>Search for your favorite Pokémon!</p>
+              <p class="hint">Try "Pikachu", "Charizard", or "Mewtwo"</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── CARD DETAIL ── -->
+        <section id="page-detail" class="page">
+          <div class="page-header">
+            <button class="back-btn" id="detailBackBtn" onclick="App.goBack()">
+              ← Back
+            </button>
+            <h2 id="detailTitle">Card Details</h2>
+          </div>
+          <div id="cardDetail" class="card-detail"></div>
+        </section>
+
+        <!-- ── COMPARE ── -->
+        <section id="page-compare" class="page">
+          <div class="page-header">
+            <button class="back-btn" onclick="App.navigate('home')">
+              ← Back
+            </button>
+            <h2>⚖️ Compare Cards</h2>
+          </div>
+          <div class="compare-area">
+            <div class="compare-slot" id="compareSlot1">
+              <div class="compare-slot-label">Card 1</div>
+              <div class="compare-search">
+                <input
+                  type="text"
+                  id="compareInput1"
+                  placeholder="Pokémon name..."
+                  autocomplete="off"
+                />
+                <button onclick="CardCompare.searchSlot(1)">Find</button>
+              </div>
+              <div id="compareResults1" class="compare-results"></div>
+              <div id="compareCard1" class="compare-card-display"></div>
+            </div>
+            <div class="compare-vs">VS</div>
+            <div class="compare-slot" id="compareSlot2">
+              <div class="compare-slot-label">Card 2</div>
+              <div class="compare-search">
+                <input
+                  type="text"
+                  id="compareInput2"
+                  placeholder="Pokémon name..."
+                  autocomplete="off"
+                />
+                <button onclick="CardCompare.searchSlot(2)">Find</button>
+              </div>
+              <div id="compareResults2" class="compare-results"></div>
+              <div id="compareCard2" class="compare-card-display"></div>
+            </div>
+          </div>
+          <div id="compareResult" class="compare-result hidden"></div>
+          <button
+            class="big-action-btn hidden"
+            id="compareBtn"
+            onclick="CardCompare.compare()"
+          >
+            ⚡ Compare Now!
+          </button>
+        </section>
+
+        <!-- ── TRADE CHECK ── -->
+        <section id="page-trade" class="page">
+          <div class="page-header">
+            <button class="back-btn" onclick="App.navigate('home')">
+              ← Back
+            </button>
+            <h2>🔄 Trade Check</h2>
+          </div>
+          <p class="trade-intro">
+            Add cards to each side to see if the trade is fair!
+          </p>
+          <div class="trade-area">
+            <div class="trade-side" id="tradeSideYour">
+              <div class="trade-side-label">🙋 Your Cards</div>
+              <div class="trade-add-area">
+                <input
+                  type="text"
+                  id="tradeInputYour"
+                  placeholder="Add a card..."
+                  autocomplete="off"
+                />
+                <button onclick="TradeEval.searchSide('your')">+</button>
+              </div>
+              <div id="tradeSearchYour" class="trade-search-results"></div>
+              <div id="tradeCardsYour" class="trade-card-list"></div>
+              <div class="trade-total" id="tradeTotalYour">Total: $0.00</div>
+            </div>
+            <div class="trade-arrow">⇄</div>
+            <div class="trade-side" id="tradeSideTheir">
+              <div class="trade-side-label">🤝 Their Cards</div>
+              <div class="trade-add-area">
+                <input
+                  type="text"
+                  id="tradeInputTheir"
+                  placeholder="Add a card..."
+                  autocomplete="off"
+                />
+                <button onclick="TradeEval.searchSide('their')">+</button>
+              </div>
+              <div id="tradeSearchTheir" class="trade-search-results"></div>
+              <div id="tradeCardsTheir" class="trade-card-list"></div>
+              <div class="trade-total" id="tradeTotalTheir">Total: $0.00</div>
+            </div>
+          </div>
+          <button
+            class="big-action-btn"
+            id="tradeCheckBtn"
+            onclick="TradeEval.evaluate()"
+          >
+            🔍 Check This Trade!
+          </button>
+          <div id="tradeVerdict" class="trade-verdict hidden"></div>
+        </section>
+
+        <!-- ── TRADE TIPS / RECOMMENDATIONS ── -->
+        <section id="page-recommend" class="page">
+          <div class="page-header">
+            <button class="back-btn" onclick="App.navigate('home')">
+              ← Back
+            </button>
+            <h2>💡 Trade Tips</h2>
+          </div>
+          <div class="tips-container">
+            <div class="tip-section">
+              <h3>📊 Quick Card Lookup</h3>
+              <p>Search for a card to see if it's a good trade candidate:</p>
+              <div class="tip-search">
+                <input
+                  type="text"
+                  id="tipSearchInput"
+                  placeholder="Card name..."
+                  autocomplete="off"
+                />
+                <button onclick="Recommend.search()">Look Up</button>
+              </div>
+              <div id="tipResults" class="tip-results"></div>
+            </div>
+            <div class="tip-section">
+              <h3>🏆 Trading Rules for Smart Traders</h3>
+              <div class="tip-cards">
+                <div class="tip-card tip-green">
+                  <div class="tip-emoji">✅</div>
+                  <h4>Good Trades</h4>
+                  <ul>
+                    <li>Cards have similar prices</li>
+                    <li>Both traders are happy</li>
+                    <li>You're getting a card you really want</li>
+                  </ul>
+                </div>
+                <div class="tip-card tip-yellow">
+                  <div class="tip-emoji">⚠️</div>
+                  <h4>Be Careful</h4>
+                  <ul>
+                    <li>Big price difference between cards</li>
+                    <li>Trading rare holos for common cards</li>
+                    <li>Someone pressuring you to trade fast</li>
+                  </ul>
+                </div>
+                <div class="tip-card tip-red">
+                  <div class="tip-emoji">🚫</div>
+                  <h4>Don't Do It!</h4>
+                  <ul>
+                    <li>
+                      Trading your most valuable card for several cheap ones
+                    </li>
+                    <li>Trading cards you don't know the value of</li>
+                    <li>Trading just because someone says "it's rare"</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="tip-section">
+              <h3>💎 Rarity Guide</h3>
+              <div class="rarity-guide">
+                <div class="rarity-row">
+                  <span class="rarity-badge rarity-common">●</span>
+                  <strong>Common</strong> – Easy to find, low value
+                </div>
+                <div class="rarity-row">
+                  <span class="rarity-badge rarity-uncommon">◆</span>
+                  <strong>Uncommon</strong> – A bit harder to find
+                </div>
+                <div class="rarity-row">
+                  <span class="rarity-badge rarity-rare">★</span>
+                  <strong>Rare</strong> – Worth keeping!
+                </div>
+                <div class="rarity-row">
+                  <span class="rarity-badge rarity-holo">★✨</span>
+                  <strong>Rare Holo</strong> – Shiny and valuable!
+                </div>
+                <div class="rarity-row">
+                  <span class="rarity-badge rarity-ultra">🌟</span>
+                  <strong>Ultra Rare</strong> – Super special!
+                </div>
+                <div class="rarity-row">
+                  <span class="rarity-badge rarity-secret">💎</span>
+                  <strong>Secret Rare</strong> – The best of the best!
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ── BOTTOM NAV ── -->
+      <nav class="bottom-nav">
+        <button
+          class="nav-btn active"
+          data-page="home"
+          onclick="App.navigate('home')"
+        >
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button
+          class="nav-btn"
+          data-page="search"
+          onclick="App.navigate('search')"
+        >
+          <span class="nav-icon">🔍</span>
+          <span class="nav-label">Search</span>
+        </button>
+        <button
+          class="nav-btn"
+          data-page="compare"
+          onclick="App.navigate('compare')"
+        >
+          <span class="nav-icon">⚖️</span>
+          <span class="nav-label">Compare</span>
+        </button>
+        <button
+          class="nav-btn"
+          data-page="trade"
+          onclick="App.navigate('trade')"
+        >
+          <span class="nav-icon">🔄</span>
+          <span class="nav-label">Trade</span>
+        </button>
+        <button
+          class="nav-btn"
+          data-page="recommend"
+          onclick="App.navigate('recommend')"
+        >
+          <span class="nav-icon">💡</span>
+          <span class="nav-label">Tips</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ── Card detail modal for picking cards in compare/trade ── -->
+    <div id="cardPickerOverlay" class="picker-overlay hidden">
+      <div class="picker-content">
+        <div class="picker-header">
+          <h3 id="pickerTitle">Pick a Card</h3>
+          <button class="picker-close" onclick="App.closePicker()">✕</button>
+        </div>
+        <div id="pickerBody" class="picker-body"></div>
+      </div>
+    </div>
+
+    <!-- ── Toast messages ── -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/card-search.js"></script>
+    <script src="js/card-compare.js"></script>
+    <script src="js/trade-eval.js"></script>
+    <script src="js/recommend.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
