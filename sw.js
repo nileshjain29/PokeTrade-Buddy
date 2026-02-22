@@ -1,18 +1,19 @@
-// PokéTrade Buddy – Service Worker v1
-const CACHE_NAME = "poketrade-v2";
+// PokéTrade Buddy – Service Worker v9
+const CACHE_NAME = "poketrade-v9";
 const STATIC_ASSETS = [
-  "/",
-  "/index.html",
-  "/css/style.css",
-  "/js/api.js",
-  "/js/card-search.js",
-  "/js/card-compare.js",
-  "/js/trade-eval.js",
-  "/js/recommend.js",
-  "/js/app.js",
-  "/manifest.json",
-  "/images/icon-192.png",
-  "/images/icon-512.png",
+  "./",
+  "./index.html",
+  "./css/style.css",
+  "./js/api.js",
+  "./js/card-search.js",
+  "./js/card-compare.js",
+  "./js/trade-eval.js",
+  "./js/recommend.js",
+  "./js/settings.js",
+  "./js/app.js",
+  "./manifest.json",
+  "./images/icon-192.png",
+  "./images/icon-512.png",
 ];
 
 // Install – cache static shell

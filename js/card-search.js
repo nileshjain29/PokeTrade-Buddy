@@ -20,15 +20,19 @@ const CardSearch = (() => {
     results.innerHTML = _skeletons(8);
 
     try {
-      const data = await PokemonAPI.searchCards(name, { rarity, pageSize: 40 });
+      const data = await PokemonAPI.searchCards(name, { rarity });
       _renderResults(data.data || []);
     } catch (err) {
       console.error("Search error:", err);
+      const isKeyError =
+        err.message && err.message.includes("API_KEY_REQUIRED");
+      const errDetail = err.message || String(err);
       results.innerHTML = `
         <div class="search-empty">
-          <div class="empty-icon">😕</div>
-          <p>Oops! Something went wrong.</p>
-          <p class="hint">Check your internet and try again.</p>
+          <div class="empty-icon">${isKeyError ? "🔑" : "😕"}</div>
+          <p>${isKeyError ? "API Key Required" : "Oops! Something went wrong."}</p>
+          <p class="hint">${isKeyError ? 'Go to <strong>Settings ⚙️</strong> and add your free API key from <a href="https://dev.pokemontcg.io/" target="_blank">dev.pokemontcg.io</a>' : "Check your internet and try again."}</p>
+          <p class="hint" style="font-size:0.7rem;color:#94A3B8;margin-top:0.5rem;">Error: ${errDetail}</p>
         </div>`;
     }
   }

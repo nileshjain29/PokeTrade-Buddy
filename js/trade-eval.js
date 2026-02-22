@@ -46,8 +46,9 @@ const TradeEval = (() => {
         })
         .join("");
     } catch (err) {
-      resultsDiv.innerHTML =
-        '<div style="padding:0.3rem;font-size:0.75rem;">😕 Search failed</div>';
+      const isKeyError =
+        err.message && err.message.includes("API_KEY_REQUIRED");
+      resultsDiv.innerHTML = `<div style="padding:0.3rem;font-size:0.75rem;">${isKeyError ? "🔑 API key needed – go to Settings ⚙️" : "😕 Search failed"}</div>`;
     }
   }
 

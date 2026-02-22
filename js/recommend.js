@@ -17,7 +17,7 @@ const Recommend = (() => {
       '<div style="text-align:center;padding:1rem;">⏳ Looking up cards...</div>';
 
     try {
-      const data = await PokemonAPI.searchCards(name, { pageSize: 10 });
+      const data = await PokemonAPI.searchCards(name, { pageSize: 6 });
       const cards = data.data || [];
       if (!cards.length) {
         results.innerHTML =
@@ -45,8 +45,11 @@ const Recommend = (() => {
         })
         .join("");
     } catch (err) {
-      results.innerHTML =
-        '<div style="text-align:center;padding:1rem;">😕 Something went wrong. Try again!</div>';
+      const isKeyError =
+        err.message && err.message.includes("API_KEY_REQUIRED");
+      results.innerHTML = isKeyError
+        ? '<div style="text-align:center;padding:1rem;">🔑 API key needed – go to <strong>Settings ⚙️</strong></div>'
+        : '<div style="text-align:center;padding:1rem;">😕 Something went wrong. Try again!</div>';
     }
   }
 

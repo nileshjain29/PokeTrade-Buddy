@@ -2,7 +2,7 @@
   "name": "PokéTrade Buddy",
   "short_name": "PokéTrade",
   "description": "The ultimate Pokémon card trading helper for kids!",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#FFF8F0",

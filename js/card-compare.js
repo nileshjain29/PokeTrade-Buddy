@@ -26,7 +26,7 @@ const CardCompare = (() => {
       '<div style="text-align:center;padding:0.5rem;">⏳ Searching...</div>';
 
     try {
-      const data = await PokemonAPI.searchCards(name, { pageSize: 8 });
+      const data = await PokemonAPI.searchCards(name, { pageSize: 4 });
       const cards = data.data || [];
       if (!cards.length) {
         resultsDiv.innerHTML =
@@ -48,8 +48,10 @@ const CardCompare = (() => {
         })
         .join("");
     } catch (err) {
-      resultsDiv.innerHTML =
-        '<div style="padding:0.5rem;font-size:0.8rem;">😕 Search failed</div>';
+      const isKeyError =
+        err.message && err.message.includes("API_KEY_REQUIRED");
+      const errDetail = err.message || String(err);
+      resultsDiv.innerHTML = `<div style="padding:0.5rem;font-size:0.8rem;">${isKeyError ? "🔑 API key needed – go to Settings ⚙️" : "😕 Search failed"}<br><span style="font-size:0.65rem;color:#94A3B8;">${errDetail}</span></div>`;
     }
   }
 

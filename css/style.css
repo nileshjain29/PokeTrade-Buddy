@@ -234,7 +234,7 @@ body {
   cursor: pointer;
   border-radius: var(--radius-sm);
   transition: all 0.2s;
-  min-width: 60px;
+  min-width: 50px;
 }
 .nav-btn:active {
   transform: scale(0.92);
@@ -1319,4 +1319,99 @@ body {
 }
 .loading::after {
   content: " ⏳";
+}
+
+/* ═══════ SETTINGS PAGE ═══════ */
+.settings-container {
+  padding: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.settings-section {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+}
+.settings-section h3 {
+  font-family: var(--font);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.settings-desc {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+.settings-desc a {
+  color: var(--secondary);
+  text-decoration: underline;
+  font-weight: 600;
+}
+.settings-key-area {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.settings-key-area input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.settings-key-area input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+.settings-toggle-btn {
+  background: none;
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.settings-toggle-btn:hover {
+  background: #f8fafc;
+}
+.settings-actions {
+  margin-top: 0.8rem;
+}
+.settings-save-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 1.5rem;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+.settings-save-btn:hover {
+  background: var(--primary-dark);
+}
+.settings-save-btn:active {
+  transform: scale(0.97);
+}
+.settings-status {
+  margin-top: 0.7rem;
+  font-family: var(--font);
+  font-size: 0.85rem;
+  min-height: 1.5em;
+}
+.settings-status.status-success {
+  color: var(--success);
+}
+.settings-status.status-warn {
+  color: var(--warning);
 }

@@ -1,10 +1,24 @@
 /* ═══════════════════════════════════════════════════════════
    PokéTrade Buddy – Pokémon TCG API Client
-   Uses the free pokemontcg.io API (no key required)
+   Uses the free pokemontcg.io API (key required – get one
+   for free at https://dev.pokemontcg.io/)
    ═══════════════════════════════════════════════════════════ */
 
 const PokemonAPI = (() => {
   const BASE = "https://api.pokemontcg.io/v2";
+  const API_KEY_STORAGE = "poketrade_api_key";
+
+  // ── API key helpers ──────────────────────────────────────
+  function getApiKey() {
+    return localStorage.getItem(API_KEY_STORAGE) || "";
+  }
+  function setApiKey(key) {
+    localStorage.setItem(API_KEY_STORAGE, (key || "").trim());
+    _cache.clear(); // bust cache when key changes
+  }
+  function hasApiKey() {
+    return getApiKey().length > 0;
+  }
 
   // Simple in-memory cache to avoid repeated API calls
   const _cache = new Map();
@@ -15,18 +29,45 @@ const PokemonAPI = (() => {
   }
 
   async function _fetch(url) {
-    const key = _cacheKey(url);
-    const cached = _cache.get(key);
+    const cacheK = _cacheKey(url);
+    const cached = _cache.get(cacheK);
     if (cached && Date.now() - cached.ts < CACHE_TTL) {
       return cached.data;
     }
 
-    const resp = await fetch(url);
+    const headers = {};
+    const apiKey = getApiKey();
+    if (apiKey) {
+      headers["X-Api-Key"] = apiKey;
+    }
+
+    // 15-second timeout so the app doesn't hang forever
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+    let resp;
+    try {
+      resp = await fetch(url, { headers, signal: controller.signal });
+    } catch (err) {
+      clearTimeout(timeoutId);
+      if (err.name === "AbortError") {
+        throw new Error("Request timed out. The API may be slow — try again.");
+      }
+      throw err;
+    }
+    clearTimeout(timeoutId);
+
+    if (resp.status === 403) {
+      throw new Error(
+        "API_KEY_REQUIRED: The Pokémon TCG API requires an API key. " +
+          "Get a free key at https://dev.pokemontcg.io/ and add it in Settings ⚙️",
+      );
+    }
     if (!resp.ok) {
       throw new Error(`API error: ${resp.status} ${resp.statusText}`);
     }
     const data = await resp.json();
-    _cache.set(key, { data, ts: Date.now() });
+    _cache.set(cacheK, { data, ts: Date.now() });
     return data;
   }
 
@@ -36,13 +77,13 @@ const PokemonAPI = (() => {
    */
   async function searchCards(
     name,
-    { rarity = "", page = 1, pageSize = 20 } = {},
+    { rarity = "", page = 1, pageSize = 12 } = {},
   ) {
-    let q = `name:"${name}*"`;
+    let q = `name:${name}`;
     if (rarity) {
       q += ` rarity:"${rarity}"`;
     }
-    const url = `${BASE}/cards?q=${encodeURIComponent(q)}&page=${page}&pageSize=${pageSize}&orderBy=-set.releaseDate`;
+    const url = `${BASE}/cards?q=${encodeURIComponent(q)}&page=${page}&pageSize=${pageSize}`;
     return _fetch(url);
   }
 
@@ -193,5 +234,8 @@ const PokemonAPI = (() => {
     rarityLabel,
     imageUrl,
     formatPrice,
+    getApiKey,
+    setApiKey,
+    hasApiKey,
   };
 })();
